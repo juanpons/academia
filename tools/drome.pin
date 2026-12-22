@@ -1,0 +1,17 @@
+# The drome whose `drome tool check` judges academia (METHOD.md, "The gate", point 3).
+# No drome release has the tool check yet, so this pins a build of drome's main, as panorama's
+# pin does: the commit it was built from, the binary's SHA-256, and where it is kept on each test
+# machine. When a release exists, `commit` becomes its tag and the digest its.
+#
+# Built on drome-ci, 2026-11-30, by the coordinating session:
+#   cargo build --locked --manifest-path code/Cargo.toml -p drome --release
+# from `git -c core.autocrlf=false archive <commit> code specs` of gitea/drome, the copy's two
+# trees compared with the commit's before the build. 197f0f5 is the merge of drome's batch
+# fixes-19 (pull request 359, on specs-fixes-19-v2), green in drome's run 1942. Its check takes
+# `--namespace` (FS-954), and sends the `Mcp-Name` its request's body names (FS-955, FS-956); it
+# has T-1 to T-16 (T-17 is not the check's). The file is installed on drome-ci, and not yet on
+# drome-ci-2, which must have the same file at the same path before it runs academia's CI again.
+# A rebuild gives another digest: after one, record the new digest here.
+commit=197f0f5190003465027817ec04eae4a2136df901
+sha256=128bf7b48b728daba59fd33a7b22cf37e937b880cace30150e0aacaa2ddb7aba
+path=/opt/academia/drome-197f0f5/drome

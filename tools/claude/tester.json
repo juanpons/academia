@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/Windows/System32/OpenSSH/ssh.exe drome-ci-tester:*)"
+    ],
+    "deny": [
+      "Edit(src/**)",
+      "Edit(bin/**)",
+      "Edit(cuda/**)",
+      "Edit(tests/**)",
+      "Edit(build.py)",
+      "Edit(Containerfile)",
+      "Edit(complete.cpp)",
+      "Edit(pyproject.toml)",
+      "Edit(specs/**)",
+      "Edit(tools/**)",
+      "Edit(.gitea/**)",
+      "Edit(.claude/**)",
+      "Edit(test/GATE)",
+      "Edit(METHOD.md)",
+      "Edit(DESIGN.md)",
+      "Edit(OPEN.md)"
+    ]
+  }
+}

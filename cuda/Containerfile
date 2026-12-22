@@ -1,0 +1,69 @@
+# academia's image for NVIDIA, academia:<version of pyproject.toml>-cuda (FS-52): ../Containerfile with
+# PyTorch's CUDA 13.2 build in place of its XPU one, the completer's CPU build alone, and no Intel
+# GPU user space. Built as that image is, by build.py:
+#
+#     python3 build.py --variant cuda     # from the repository's root
+#
+# CUDA's driver library, libcuda, is the host's, never the image's: it must match the host's
+# kernel driver. On WSL it is in /usr/lib/wsl/lib, which whoever starts the container binds there;
+# LD_LIBRARY_PATH finds it. ACADEMIA_BACKEND makes academia compute on cuda:0. On a Linux host
+# with NVIDIA's own driver it would be under /usr/lib/x86_64-linux-gnu instead, which is what
+# NVIDIA's container tooling injects; that host is not here to try.
+
+FROM docker.io/library/ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+
+ARG LLAMA_CPP=v0.8.0
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cu132
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+ENV HOME=/tmp
+ENV PATH=/opt/academia/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV PYTHONPATH=/opt/academia/src
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV HF_HUB_OFFLINE=1
+ENV TRANSFORMERS_OFFLINE=1
+ENV HF_HOME=/tmp/hf
+ENV ACADEMIA_BACKEND=cuda
+ENV LD_LIBRARY_PATH=/usr/lib/wsl/lib
+
+# Python 3.12, and what the build needs.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates python3.12 python3.12-venv python3-pip \
+      git cmake g++ make
+
+# PyTorch's CUDA build with its CUDA runtime wheels, Transformers, PEFT and the MCP SDK, at the
+# versions of the lock.
+COPY cuda/requirements.lock /opt/academia/requirements.lock
+RUN python3.12 -m venv /opt/academia/venv \
+ && /opt/academia/venv/bin/pip install --no-cache-dir --no-deps --index-url ${TORCH_INDEX} \
+      --extra-index-url https://pypi.org/simple -r /opt/academia/requirements.lock
+
+# llama.cpp at its release tag and academia's completer, built for the CPU, as in ../Containerfile.
+COPY complete.cpp /opt/academia-complete.cpp
+RUN git clone --depth 1 --branch ${LLAMA_CPP} https://github.com/ggml-org/llama.cpp /opt/llama.cpp-src \
+ && cp /opt/academia-complete.cpp /opt/llama.cpp-src/examples/simple/academia-complete.cpp \
+ && printf '\nadd_executable(academia-complete academia-complete.cpp)\ntarget_link_libraries(academia-complete PRIVATE llama)\ntarget_compile_features(academia-complete PRIVATE cxx_std_17)\n' >> /opt/llama.cpp-src/examples/simple/CMakeLists.txt \
+ && cmake -S /opt/llama.cpp-src -B /opt/llama.cpp-src/build -DGGML_NATIVE=OFF -DBUILD_SHARED_LIBS=OFF \
+      -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=OFF -DGGML_OPENMP=OFF -DCMAKE_BUILD_TYPE=Release \
+ && cmake --build /opt/llama.cpp-src/build -j "$(nproc)" --target llama-quantize llama-simple llama-completion llama-tokenize academia-complete \
+ && mkdir -p /opt/llama.cpp \
+ && cp /opt/llama.cpp-src/convert_hf_to_gguf.py /opt/llama.cpp/ \
+ && cp -r /opt/llama.cpp-src/gguf-py /opt/llama.cpp/gguf-py \
+ && cp -r /opt/llama.cpp-src/conversion /opt/llama.cpp/conversion \
+ && for b in llama-quantize llama-simple llama-completion llama-tokenize academia-complete; do \
+      if [ -x /opt/llama.cpp-src/build/bin/$b ]; then cp /opt/llama.cpp-src/build/bin/$b /usr/local/bin/; fi; done \
+ && /opt/academia/venv/bin/pip install --no-cache-dir --no-deps /opt/llama.cpp/gguf-py \
+ && rm -rf /opt/llama.cpp-src
+
+# The build tools go; the image keeps what academia runs.
+RUN apt-get purge -y git cmake g++ make \
+ && apt-get autoremove -y --purge \
+ && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /tmp/* /root/.cache \
+ && mkdir -p /work && chmod 1777 /work
+
+# What academia serves for drome, its template and its skill, apart from its own code (FS-59).
+COPY specs/drome /opt/academia/served
+COPY src /opt/academia/src
+COPY bin/academia /usr/local/bin/academia
+WORKDIR /work

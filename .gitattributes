@@ -1,0 +1,4 @@
+# academia's files go into its image as they are, whatever the clone: a script with CRLF endings
+# does not run.
+* text=auto eol=lf
+*.lock text eol=lf

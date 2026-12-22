@@ -1,0 +1,11 @@
+apiVersion: drome/v0
+kind: Tool
+metadata: { name: academia }
+spec:
+  calls:
+    train: { class: reads }
+    pretrain: { class: reads }
+    answer: { class: reads }
+    validate: { class: reads }
+    view: { class: reads }
+    cancel: { class: reads }

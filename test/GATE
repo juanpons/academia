@@ -1,0 +1,9 @@
+# The closed scenarios: one per line, `BS-7`, or a range, `BS-1..BS-18` (METHOD.md, "The gate").
+# The owner's: written at a batch's close, never by a role session.
+# Batch move, closed 2026-12-02: parts 1 to 4. The rows tagged @gpu and @cuda-image passed by
+# procedure (test/runs/2026-12-02-move-closing-run.md). BS-80 to BS-82, part 5, are procedures of
+# the release, and are noted under test/runs/ when it is made.
+BS-1..BS-79
+BS-83..BS-109
+# Batch train-skill, closed 2026-12-18: part 1's BS-110, the skill's text of specs-v7.
+BS-110

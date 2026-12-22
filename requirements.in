@@ -1,0 +1,10 @@
+# What academia's image installs by name; requirements.lock pins these and every dependency, as
+# resolved for CPython 3.12 on linux x86_64 from PyTorch's XPU index and PyPI (lock.sh).
+torch==2.15.0+xpu
+transformers==5.22.1
+peft==0.21.2
+# What llama.cpp's convert_hf_to_gguf.py and its gguf-py import beside torch and transformers.
+sentencepiece==0.2.2
+pyyaml==6.0.3
+# The MCP Python SDK, with which `academia serve` speaks MCP.
+mcp==2.3.0

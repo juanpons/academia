@@ -1,0 +1,13 @@
+[project]
+name = "academia"
+version = "0.10.1"
+description = "Trains models and judges with them, as the tools of one MCP server, academia serve; packs weights artifacts"
+requires-python = ">=3.12"
+# Installed in academia's image from requirements.lock, never by this file.
+dependencies = []
+
+[project.scripts]
+academia = "academia.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

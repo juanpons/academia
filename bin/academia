@@ -1,0 +1,3 @@
+#!/bin/sh
+# academia, as its image runs it: its package is /opt/academia/src, its Python the image's venv.
+exec /opt/academia/venv/bin/python -m academia "$@"

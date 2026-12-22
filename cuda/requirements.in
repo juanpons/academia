@@ -1,0 +1,13 @@
+# What academia's CUDA image installs by name (FS-52): as
+# ../requirements.in, with PyTorch's CUDA 13.2 build in place of its XPU one; requirements.lock
+# pins these and every dependency, as resolved for CPython 3.12 on linux x86_64 from PyTorch's
+# cu132 index and PyPI (lock.sh). CUDA 13.2 runs on desktop's driver 610.74 (CUDA 13.3) and keeps
+# Turing (sm_75), the GTX 1650.
+torch==2.15.0+cu132
+transformers==5.22.1
+peft==0.21.2
+# What llama.cpp's convert_hf_to_gguf.py and its gguf-py import beside torch and transformers.
+sentencepiece==0.2.2
+pyyaml==6.0.3
+# The MCP Python SDK, with which `academia serve` speaks MCP.
+mcp==2.3.0

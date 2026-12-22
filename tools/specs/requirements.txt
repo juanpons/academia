@@ -1,0 +1,4 @@
+# What the spec checks and the behaviour tests need, pinned so CI and a session agree.
+# The same versions as drome's tools/python/specs/requirements.txt.
+gherkin-official==42.0.1
+behave==1.3.3

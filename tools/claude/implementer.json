@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(specs/**)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git switch:*)",
+      "Bash(git merge:*)",
+      "Bash(git archive:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(C:/Windows/System32/OpenSSH/ssh.exe drome-ci-coder:*)"
+    ],
+    "deny": [
+      "Edit(test/**)",
+      "Edit(specs/**)",
+      "Edit(tools/**)",
+      "Edit(.gitea/**)",
+      "Edit(.claude/**)",
+      "Edit(METHOD.md)",
+      "Edit(DESIGN.md)",
+      "Edit(OPEN.md)"
+    ]
+  }
+}
