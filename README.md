@@ -166,8 +166,9 @@ outside **drome**, connected directly to your harness (Claude Code, Codex or any
 
 Issues and pull requests are welcome.
 
-- **Report** with an issue labelled `bug`, `spec-defect` or `enhancement`: what you did, what
-  academia did, and what the specs say.
+- **Ask** a question or share an idea in [Discussions](https://github.com/juanpons/academia/discussions).
+- **Report** with an issue. Say whether it is a bug, a defect in the specs or an enhancement, what
+  you did, what academia did, and what the specs say.
 - **Change** the specs before the code. This project is spec-driven: an enhancement starts as a
   question in [OPEN.md](OPEN.md), then becomes functional and behaviour specs in [`specs/`](specs/),
   then tests, then code. [METHOD.md](METHOD.md) describes the flow.
