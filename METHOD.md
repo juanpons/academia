@@ -114,9 +114,11 @@ session only in a turn that the owner's own message began.
 A release is the tag `academia-v<version>` on `main`, the version that `pyproject.toml` holds.
 CI builds from it both images, the Arc image `academia:<version>` and `academia:<version>-cuda`,
 each as a `ctr` archive, and makes the Gitea release of the tag with them, `SHA256SUMS` and each
-image's digest as its files and in its notes. CI then opens a pull request in drome's repository that changes
-drome's pin of academia (`tools/academia.pin` there) to the new release, with a token of
-`drome-coder` kept as a secret of this repository. It merges as any pull request of drome's: on
+image's digest as its files and in its notes. It pushes both images to
+`ghcr.io/juanpons/academia`, from which anyone can pull them, with a GitHub token of the owner's
+kept as the secret `GHCR_TOKEN` of this repository. CI then opens a pull request in drome's
+repository that changes drome's pin of academia (`tools/academia.pin` there) to the new release,
+with a token of `drome-coder` kept as a secret too. It merges as any pull request of drome's: on
 green, and the owner's word.
 
 What a drome keeps by digest when it installs academia (drome's TOOLS.md, after T-16) changes

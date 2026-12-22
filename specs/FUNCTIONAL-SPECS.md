@@ -1688,22 +1688,27 @@ The workflow builds the image and the CUDA image from the tagged commit, each as
 `academia-<version>.tar` and `academia-<version>-cuda.tar`, and keeps them as the run's artifact
 with `SHA256SUMS`, the SHA-256 of each archive, and `DIGESTS`, each image's reference and its
 manifest digest, one per line. It then makes the Gitea release `academia <version>` of the tag,
-with the two archives, `SHA256SUMS` and `DIGESTS` as its files and both lists in its notes, so
-that the pull request of FS-65 can name the files' addresses (new).
+with the two archives, `SHA256SUMS` and `DIGESTS` as its files and both lists in its notes. It
+then pushes both images to the registry, as `ghcr.io/juanpons/academia:<version>` and
+`ghcr.io/juanpons/academia:<version>-cuda`, with the token kept as this repository's secret, and
+reads each back with no account, so that the pull request of FS-65 names what anyone can pull. A
+push that fails, or an image read back with another digest, ends the run there (new).
 
 - **Verify:** at a release, download the release's files; check `SHA256SUMS`; import each archive
   into a fresh containerd namespace and read each image's digest; run `academia --version` in
-  each. Passes if every sum matches, each digest is the one `DIGESTS` and the notes give, and
-  both images print `<version>`; fails otherwise.
+  each; and read both images' digests from the registry with no account
+  (`tools/registry_digest.py`). Passes if every sum matches, each digest, of the archives and of
+  the registry, is the one `DIGESTS` and the notes give, and both images print `<version>`; fails
+  otherwise.
 - **Scenarios:** BS-81
 
 #### FS-65 — A release opens the pull request that moves drome's pin
 
-Once both images are kept, the workflow opens a pull request in `gitea/drome`, as `drome-coder`
+Once both images are kept and in the registry, the workflow opens a pull request in `gitea/drome`, as `drome-coder`
 with the token kept as this repository's secret, from a branch `academia/<version>`, changing
 only drome's `tools/academia.pin`: its lines `version=<version>`, `image=<reference>@<digest>`
-and `archive=<url>` with `archive_sha256=<sum>` for the image, and the same with the prefix
-`cuda_` for the CUDA image, each `<url>` the Gitea release's file. Its title is `academia
+and `registry=<address>` for the image, and the same with the prefix `cuda_` for the CUDA image,
+each `<address>` the image's in the registry (FS-64). Its title is `academia
 <version>`, and its description lists the release's notes. Where drome has no
 `tools/academia.pin`, the workflow opens nothing and says so (new; OQ-79, D (a)).
 
@@ -1716,8 +1721,9 @@ and `archive=<url>` with `archive_sha256=<sum>` for the image, and the same with
 
 ### Decided in part 5
 
-- **The release's files, not a registry** (choice J): drome's machines import an archive whose
-  SHA-256 the pin names, and then hold the image whose digest it names; no machine needs to
-  trust Gitea's certificate for containerd.
+- **A public registry, in place of the release's files** (2026-12-22, changing choice J): once
+  academia was published, drome's pin has to name what anyone can pull. The digest the pin names
+  covers every byte, so no sum is needed beside it, and the registry's certificate is one every
+  machine trusts. The Gitea release keeps the archives all the same.
 - **The pin's lines are written here** for drome's batch 3 to adopt: what academia's release
   gives is academia's to say, and what drome reads of it is drome's.

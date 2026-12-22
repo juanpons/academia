@@ -117,8 +117,9 @@ Gone with the move: `check` in its three forms, `append`, the library `unit.py`,
 
 The first release is `academia-v0.10.0`: its interface loses `check`, `append` and `corpus`, so
 it is not a patch of 0.9.1. A tag `academia-v<version>` on main builds both images, keeps each as
-a `ctr` archive with `SHA256SUMS` and the image digests (choice J), and opens the pull request
-in drome that moves drome's pin. drome's pin file, `tools/academia.pin`, is made by drome's batch
+a `ctr` archive with `SHA256SUMS` and the image digests (choice J), pushes both to
+`ghcr.io/juanpons/academia` (since 2026-12-22), and opens the pull request in drome that moves
+drome's pin. drome's pin file, `tools/academia.pin`, is made by drome's batch
 3 of the move, with 0.10.0 as its first value; the bump pull request is first exercised at the
 release after it.
 

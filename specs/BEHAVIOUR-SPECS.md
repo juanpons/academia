@@ -1262,6 +1262,7 @@ Feature: The release
     When its files are downloaded, and each archive is imported into a fresh namespace
     Then every sum of "SHA256SUMS" matches its file
     And each image's digest is the one "DIGESTS" and the release's notes give
+    And each image read from the registry, with no account, has that digest
     And "academia --version" prints the version in both images
 
   @BS-82 @FS-65
@@ -1269,5 +1270,5 @@ Feature: The release
     Given the first release after drome holds "tools/academia.pin"
     When the pull request its run opened in "gitea/drome" is read
     Then it is "drome-coder"'s, from the branch "academia/" and the release's version
-    And it changes "tools/academia.pin" alone, to the release's version, image references, archive URLs and sums
+    And it changes "tools/academia.pin" alone, to the release's version, image references and registry addresses
 ```
